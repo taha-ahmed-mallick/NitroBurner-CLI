@@ -26,6 +26,7 @@ string read_until(sp_port *port, const string &end_marker, size_t timeout)
     return buffer;
 }
 
+// accepts an argument of port
 int main(int argc, char *argv[])
 {
     sp_port *port = nullptr;
