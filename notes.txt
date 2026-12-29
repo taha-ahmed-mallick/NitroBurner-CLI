@@ -1,0 +1,10 @@
+• sp_blocking_read(port, buf, count, timeout_ms): Starts a countdown timer. It keeps sleeping and waking up as bytes trickle in until either total_read == count (returns count) or the timer hits 0 (returns however many bytes it managed to get before time ran out).
+
+• sp_blocking_read_next(port, buf, count, timeout_ms): Starts a countdown timer, but stops waiting the instant the first byte arrives. If 1 byte arrives, it returns 1. If 40 bytes arrived in the same USB packet, it grabs all 40 (up to count) and returns 40 immediately.
+
+• sp_nonblocking_read(port, buf, count): Doesn't wait at all. It asks the operating system "What is sitting in the serial receive buffer right now?", copies up to count bytes, and returns immediately—even if the answer is 0.
+
+
+Function	         Blocks until sent?	     What timeout_ms = 0 means	Best use case
+sp_blocking_write	Yes. Waits until all count bytes are handed to the OS/driver (or timeout expires).	Wait forever until all count bytes are written.	Almost everything—sending commands, uploading EEPROM data blocks, etc.
+sp_nonblocking_write	No. Writes whatever fits in the OS transmit buffer right now and returns immediately.	(No timeout parameter)	High-throughput streaming where your thread cannot afford to pause if the buffer fills up.
